@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Moataz - Israa</title>
+
+<!-- Open Graph Metadata -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Moataz - Israa" />
+<meta property="og:description" content="14 January 2027" />
+<meta property="og:image" content="https://raw.githubusercontent.com/moatazshabara/wedding/main/Poster.png" />
+<meta property="og:image:secure_url" content="https://raw.githubusercontent.com/moatazshabara/wedding/main/Poster.png" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://Ahmed-Shorouk.runasp.net/" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Moataz - Israa" />
+<meta name="twitter:description" content="14 January 2027" />
+<meta name="twitter:image" content="https://raw.githubusercontent.com/moatazshabara/wedding/main/Poster.png" />
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Cinzel:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lateef:wght@400;700&family=Gulzar&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="lang-switch" aria-label="Language switcher">
+<button id="langToggle" class="lang-toggle" type="button" onclick="toggleLanguage()" aria-label="Switch language" title="English">
+<span class="lang-flag lang-flag-eg" id="flagEg" aria-hidden="true">
+<svg viewBox="0 0 36 24"><rect width="36" height="24" rx="2" fill="#006C35" /><text x="18" y="13.5" text-anchor="middle" fill="#fff" font-size="6.2" font-family="Arial" font-weight="700">عربي</text><path d="M10 17.2h16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" /><path d="M25.5 16.2c1.8.4 2.8 1.1 3.5 2.2" stroke="#fff" stroke-width=".8" fill="none" stroke-linecap="round" /></svg>
+</span>
+<span class="lang-flag lang-flag-us" id="flagUs" aria-hidden="true">
+<svg viewBox="0 0 36 24"><rect width="36" height="24" rx="1.5" fill="#fff" /><path d="M0 0h36v2H0zm0 4h36v2H0zm0 4h36v2H0zm0 4h36v2H0zm0 4h36v2H0zm0 4h36v2H0z" fill="#B22234" /><rect width="16" height="13" fill="#3C3B6E" /><g fill="#fff"><circle cx="2.5" cy="2" r=".55" /><circle cx="6" cy="2" r=".55" /><circle cx="9.5" cy="2" r=".55" /><circle cx="13" cy="2" r=".55" /><circle cx="4.2" cy="4.2" r=".55" /><circle cx="7.7" cy="4.2" r=".55" /><circle cx="11.2" cy="4.2" r=".55" /><circle cx="2.5" cy="6.4" r=".55" /><circle cx="6" cy="6.4" r=".55" /><circle cx="9.5" cy="6.4" r=".55" /><circle cx="13" cy="6.4" r=".55" /><circle cx="4.2" cy="8.6" r=".55" /><circle cx="7.7" cy="8.6" r=".55" /><circle cx="11.2" cy="8.6" r=".55" /><circle cx="2.5" cy="10.8" r=".55" /><circle cx="6" cy="10.8" r=".55" /><circle cx="9.5" cy="10.8" r=".55" /><circle cx="13" cy="10.8" r=".55" /></g></svg>
+</span>
+<span class="lang-toggle-label"><span id="langCurrent">العربية</span></span>
+</button>
+</div>
+
+<audio id="bgMusic" loop preload="auto"><source src="https://raw.githubusercontent.com/moatazshabara/wedding/main/wedding-tone.mp3" type="audio/mpeg"></audio>
+
+<!-- ═══ ENVELOPE ═══ -->
+<div id="env-screen" onclick="openEnvelope()">
+<div class="env-video-wrap">
+<div class="env-fallback-bg"></div>
+<video id="envVideo" class="env-video" muted playsinline preload="metadata" poster="/imgs/poster.jpg"><source src="https://raw.githubusercontent.com/moatazshabara/wedding/main/Zarf.mp4" type="video/mp4" /></video>
+</div>
+<div class="env-glow"></div>
+<div class="env-deco d1">🌹</div>
+<div class="env-deco d2">🌸</div>
+<div class="env-deco d3">🌷</div>
+<div class="env-deco d4">🌿</div>
+<div class="env-tap-ring"></div>
+<div class="seal-ripple"></div>
+<div class="env-glint"></div>
+<div class="env-hint"><span class="lang-ar">اضغط لفتح دعوتك</span><span class="lang-en">Tap to open your invitation</span></div>
+</div>
+
+<!-- ═══ INVITATION ═══ -->
+<div id="invitation">
+
+<!-- 1. HERO -->
+<section class="s-savedate">
+<video id="heroVideo" class="hero-video" muted loop playsinline preload="metadata"><source src="https://raw.githubusercontent.com/moatazshabara/wedding/main/Wedding%20Kasr.mp4" type="video/mp4" /></video>
+<div class="hero-overlay"></div>
+<div class="savedate-card reveal">
+<!-- أعلى: بسملة + سطر عربي -->
+<div class="sd-top">
+<div class="sd-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+<div class="sd-top-line"></div>
+<div class="sd-arabic-sub"><span class="lang-ar">تولت علينا الليالي الملاح</span><span class="lang-en">Two hearts, one beautiful beginning</span></div>
+</div>
+<!-- وسط: الأسماء الكبيرة -->
+<div class="sd-names-wrap">
+<div class="sd-names-ar">
+<span class="sd-name-ar-1"><span class="lang-ar">معتز</span><span class="lang-en">Israa</span></span>
+<span class="sd-names-sep">&amp;</span>
+<span class="sd-name-ar-2"><span class="lang-ar">إسراء</span><span class="lang-en">Moataz</span></span>
+</div>
+</div>
+<!-- أسفل: فاصل + تاريخ + scroll -->
+<div class="sd-bottom">
+<div class="sd-divider"></div>
+<div class="sd-date-ar"><span class="lang-ar">الخميس ١٤ يناير ٢٠٢٧</span><span class="lang-en">Thursday · 14 January 2027</span></div>
+<div class="scroll-hint" onclick="document.querySelector('.s-families').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></svg></div>
+</div>
+</div>
+</section>
+
+<section class="s-quote reveal">
+<div class="quote-line"></div>
+<div class="quote-text"><span class="lang-ar">انعقد العهد بين قلبينا، وانطوت صفحةٌ من حياتنا، لتُفتح صفحةٌ جديدة، تُزهر أيامها بالمودة والرحمة، وتُظلّلها السكينة، ويجمعها الحب والوفاء.</span><span class="lang-en block">A promise was made between our hearts, and a new chapter begins — filled with love, mercy, peace, and a lifetime of togetherness.</span></div>
+<div class="quote-ayah"><span class="lang-ar">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</span><span class="lang-en block">“And He placed between you affection and mercy.”</span></div>
+<div class="quote-line"></div>
+</section>
+
+<!-- 2. FAMILIES -->
+<section class="s-families">
+<div class="fam-ayah reveal"><span class="lang-ar"><span class="fam-ayah-title">قال تعالى</span>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾<span class="fam-ayah-ref">صدق الله العظيم</span></span><span class="lang-en block"><span class="fam-ayah-title">Allah Almighty says</span>“And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you affection and mercy.”<span class="fam-ayah-ref">The Almighty has spoken the truth.</span></span></div>
+
+<div class="fam-bismillah reveal" style="max-width:850px;margin:auto;line-height:2.3"><span class="lang-ar">على ضفافِ الفرحِ، وتحتَ ظلالِ المودّةِ والرحمة،<br>وبقلوب تفيضُ حمدًا لله وشكراً على تمام نعمته،</span><span class="lang-en block">With hearts full of gratitude for God's blessings,<br>and beneath the shade of love, mercy, and joy,</span></div>
+
+<div class="fam-honor reveal" style="font-size:clamp(1.1rem,3.5vw,1.3rem)"><span class="lang-ar">يتشرّف كلٌّ من </span><span class="lang-en"></span></div>
+
+<div class="fam-row reveal">
+<div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ عوض<br>(والد العريس)</span><span class="lang-en block">Mr. Awad<br>(Groom's Father)</span></span></div>
+<span class="fam-amp">&amp;</span>
+<div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ محمد<br>(والد العروسة)</span><span class="lang-en block">Mr. Mohamed<br>(Bride's Father)</span></span></div>
+</div>
+
+<div class="fam-divider-line reveal"></div>
+
+<div class="fam-invite-text reveal" style="max-width:900px;margin:auto;line-height:2.2"><span class="lang-ar">بدعوتكم لمشاركتهم بهجة أفراحهم، وإضاءة ليالي السرور بحضوركم الكريم، وذلك بمناسبة زفاف</span><span class="lang-en block">request the pleasure of your presence as they celebrate the wedding of</span></div>
+
+<div class="fam-couple reveal">
+<div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندس</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">معتز</span><span class="lang-en">Moataz</span></span></div>
+<span class="fam-couple-amp">&amp;</span>
+<div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندسة</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">إسراء</span><span class="lang-en">Israa</span></span></div>
+</div>
+
+<div style="height:18px"></div>
+
+<div class="fam-invite-text reveal" style="max-width:900px;margin:auto;line-height:2.3"><span class="lang-ar">فحضوركم البهي زينة المناسبة وبهجتها، ومشاركتكم نبضُ الفرحِ واكتمالُ المسرّة،<br>وبكم تزداد الليالي ألقاً وإشراقًا، وتطيب اللحظات أنساً ومحبة.</span><span class="lang-en block">Your gracious presence will make this celebration even more beautiful, and your company will complete our joy and happiness.</span></div>
+
+<div class="fam-bismillah reveal" style="max-width:850px;margin:auto;line-height:2.2;font-size:clamp(1rem,3vw,1.15rem)"><span class="lang-ar">نسأل الله أن يبارك لهما، ويبارك عليهما، ويجمع بينهما على خير ووئام، ويجعل حياتهما عامرة بالمودّة والرحمة والسعادة.</span><span class="lang-en block">May God bless them, bless their union, and fill their life together with love, mercy, harmony, and happiness.</span></div>
+
+<div class="fam-honor reveal" style="margin-top:24px"><span class="lang-ar">حضوركم يشرفنا… وفرحتنا تكتمل بكم</span><span class="lang-en">Your presence honors us… and completes our joy.</span></div>
+
+<div class="wl-separator reveal"><svg viewBox="0 0 200 24" fill="none"><line x1="0" y1="12" x2="80" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="4" stroke="#d2701e" stroke-width="0.5" /><circle cx="88" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><circle cx="112" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><line x1="120" y1="12" x2="200" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="1.5" fill="#d2701e" /></svg></div>
+</section>
+
+<!-- 3. COUNTDOWN -->
+<section class="s-countdown">
+<div class="cd-top-line reveal"></div>
+<div class="cd-title reveal"><span class="lang-ar">العد التنازلي</span><span class="lang-en">Countdown</span></div>
+<div class="cd-subtitle reveal"><span class="lang-ar">حتى أجمل أيام حياتنا</span><span class="lang-en">To the most special day of our lives</span></div>
+<div class="cd-grid reveal" dir="ltr">
+<div class="cd-card"><span class="cd-num" id="wlD">--</span><span class="cd-lbl"><span class="lang-ar">يوم</span><span class="lang-en">Days</span></span></div>
+<div class="cd-card"><span class="cd-num" id="wlH">--</span><span class="cd-lbl"><span class="lang-ar">ساعة</span><span class="lang-en">Hours</span></span></div>
+<div class="cd-card"><span class="cd-num" id="wlM">--</span><span class="cd-lbl"><span class="lang-ar">دقيقة</span><span class="lang-en">Minutes</span></span></div>
+<div class="cd-card"><span class="cd-num" id="wlS">--</span><span class="cd-lbl"><span class="lang-ar">ثانية</span><span class="lang-en">Seconds</span></span></div>
+</div>
+<div class="cd-bottom-line reveal"></div>
+<div class="cd-date-line reveal"><span class="lang-ar">الخميس · ١٤ يناير ٢٠٢٧</span><span class="lang-en">Thursday · 14 January 2027</span></div>
+</section>
+
+<!-- 4. WHEN & WHERE -->
+<section class="s-whenwhere">
+<div class="ww-title reveal"><span class="lang-ar">الزمان والمكان</span><span class="lang-en">When &amp; Where</span></div>
+<div class="wl-separator reveal" style="margin-bottom:28px"><svg viewBox="0 0 200 24" fill="none"><line x1="0" y1="12" x2="80" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="4" stroke="#d2701e" stroke-width="0.5" /><circle cx="88" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><circle cx="112" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><line x1="120" y1="12" x2="200" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="1.5" fill="#d2701e" /></svg></div>
+<div class="ww-times reveal" dir="ltr">
+<div class="ww-time-block">
+<div class="ww-time-num">7 <span style="font-size:clamp(1.1rem,4vw,1.5rem);color:var(--text-mid)">PM</span></div>
+<div class="ww-time-label"><span class="lang-ar">تبدأ المراسم</span><span class="lang-en">Ceremony</span></div>
+</div>
+</div>
+<div class="wl-separator reveal"><svg viewBox="0 0 200 24" fill="none"><line x1="0" y1="12" x2="80" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="4" stroke="#d2701e" stroke-width="0.5" /><circle cx="88" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><circle cx="112" cy="12" r="2" stroke="#d2701e" stroke-width="0.5" /><line x1="120" y1="12" x2="200" y2="12" stroke="#d2701e" stroke-width="0.5" /><circle cx="100" cy="12" r="1.5" fill="#d2701e" /></svg></div>
+<div style="height:28px"></div>
+<div class="ww-card-grid reveal">
+<div class="ww-card">
+<span class="ww-card-icon">🏛️</span>
+<span class="ww-card-label"><span class="lang-ar">الموقع</span><span class="lang-en">Venue</span></span><span class="ww-card-main"><span class="lang-ar">القاعة الملكية</span><span class="lang-en">Royal Hall</span></span><span class="ww-card-sub"><span class="lang-ar">رأس البر</span><span class="lang-en">Ras El Bar</span></span>
+</div>
+</div>
+</section>
+
+<!-- venue art -->
+<div class="venue-art reveal">
+<img src="https://raw.githubusercontent.com/moatazshabara/wedding/main/Kasr.png" alt="Venue" />
+</div>
+
+<!-- 5. LOCATION -->
+<section class="s-location">
+<div class="loc-title reveal"><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></div>
+<div class="loc-subtitle reveal"><span class="lang-ar">القاعة الملكية</span><span class="lang-en">Royal Hall</span></div>
+<div class="loc-address reveal"><span class="lang-ar">رأس البر</span><span class="lang-en">Ras El Bar</span></div>
+<div class="map-wrap reveal">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.1601653139683!2d31.823524900000002!3d31.492281099999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f9f08f41a47943%3A0xd977ec3c3506054f!2sRoyal%20Hall%20-%20Ras%20El%20Bar!5e0!3m2!1sen!2seg!4v1794093637287!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<div style="text-align:center" class="reveal">
+<a class="btn-maps" href="https://maps.app.goo.gl/PAqV4bMQN94a4ihw5" target="_blank" rel="noopener">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+<span class="lang-ar">فتح الموقع على الخريطة</span><span class="lang-en">View on Maps</span>
+</a>
+</div>
+</section>
+
+</div><!-- /invitation -->
+
+<footer class="inv-footer">
+<div class="premium-contact">
+    <div class="premium-contact-glow"></div>
+
+    <div class="premium-contact-title">
+        ✨ لعمل دعوة رقمية فاخرة مماثلة لفرحك ✨
+    </div>
+
+    <div class="premium-contact-subtitle">
+        تصميم أنيق ومخصص بالكامل ليومك المميز
+    </div>
+
+    <a href="https://wa.me/201011486211"
+       target="_blank"
+       class="premium-whatsapp">01011486211
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="28"
+             height="28"
+             fill="currentColor"
+             viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 008.02.003C3.642.003.079 3.566.079 7.944c0 1.4.366 2.768 1.062 3.974L0 16l4.198-1.1a7.944 7.944 0 003.822.975h.003c4.377 0 7.94-3.563 7.94-7.94a7.88 7.88 0 00-2.362-5.609zm-5.58 12.181a6.63 6.63 0 01-3.38-.926l-.242-.144-2.49.653.665-2.43-.158-.249a6.625 6.625 0 01-1.02-3.528c.002-3.65 2.973-6.62 6.627-6.62a6.58 6.58 0 014.69 1.948 6.58 6.58 0 011.937 4.684c-.002 3.654-2.974 6.612-6.629 6.612z"/>
+            <path d="M11.842 9.553c-.202-.101-1.194-.59-1.38-.658-.186-.068-.322-.102-.458.102-.135.203-.524.658-.643.793-.118.136-.237.152-.439.051-.202-.101-.853-.314-1.626-1.002-.601-.536-1.006-1.198-1.124-1.4-.118-.203-.013-.313.089-.414.091-.09.202-.236.304-.355.101-.118.135-.202.202-.338.068-.136.034-.254-.017-.355-.051-.102-.457-1.103-.626-1.509-.165-.396-.333-.342-.458-.348-.118-.006-.254-.007-.389-.007s-.355.051-.541.254c-.186.203-.711.694-.711 1.69 0 .997.728 1.959.829 2.095.101.135 1.432 2.186 3.468 3.064.484.209.861.334 1.155.428.485.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
