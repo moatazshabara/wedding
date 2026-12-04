@@ -1,110 +1,112 @@
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
 
 /* =========================
    LANGUAGE SWITCH
 ========================= */
-
-const langToggle = document.getElementById('langToggle');
-
 function setLanguage(lang) {
-  const isEnglish = lang === 'en';
-
-  document.documentElement.lang = isEnglish ? 'en' : 'ar';
-  document.documentElement.dir = isEnglish ? 'ltr' : 'rtl';
-
-  document.body.classList.toggle('en', isEnglish);
-
-  langToggle.textContent = isEnglish ? '🇬🇧 English' : '🇪🇬 العربية';
-
-  try {
-    localStorage.setItem('wedding-lang', lang);
-  } catch (error) {
-    console.warn('Language preference could not be saved.');
-  }
-  
-  updateCountdown();
+  const en = lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  document.body.classList.toggle('en', en);
+  $('langCurrent').textContent = en ? 'English' : 'العربية';
+  $('langToggle').title = en ? 'العربية' : 'English';
+  store.set('wedding-lang', lang);
 }
+function toggleLanguage() {
+  setLanguage(document.body.classList.contains('en') ? 'ar' : 'en');
+}
+if (store.get('wedding-lang') === 'en') setLanguage('en');
 
-langToggle.addEventListener('click', () => {
-  const current = document.body.classList.contains('en') ? 'en' : 'ar';
-  setLanguage(current === 'en' ? 'ar' : 'en');
+/* =========================
+   DARK / LIGHT THEME
+========================= */
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  $('themeToggle').setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  store.set('wedding-theme', theme);
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  setTheme(dark ? 'light' : 'dark');
+}
+setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+/* =========================
+   BACKGROUND MUSIC
+   Browsers only allow audio.play() after a real user gesture
+   (tap / click / key). Playing it from a timer or after the video
+   ends is blocked, so we start it inside the tap itself and
+   retry on any later gesture if it was paused.
+========================= */
+const music = $('bgMusic');
+const musicBtn = $('musicToggle');
+let envelopeOpened = false;
+let userPaused = false;
+
+function updateMusicBtn() {
+  musicBtn.textContent = (!music.paused && !userPaused) ? '🔊' : '🔇';
+}
+function startMusic() {
+  if (!music || userPaused) return;
+  music.volume = 0.55;
+  const p = music.play();
+  if (p && p.then) p.then(updateMusicBtn).catch(updateMusicBtn);
+}
+function toggleMusic() {
+  if (music.paused) { userPaused = false; startMusic(); }
+  else { userPaused = true; music.pause(); }
+  updateMusicBtn();
+}
+['pointerdown', 'touchend', 'keydown'].forEach(evt =>
+  document.addEventListener(evt, () => {
+    if (envelopeOpened && music.paused && !userPaused) startMusic();
+  }, { passive: true })
+);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) music.pause();
+  else if (envelopeOpened && !userPaused) startMusic();
 });
-
-try {
-  const savedLanguage = localStorage.getItem('wedding-lang');
-  if (savedLanguage === 'en') {
-    setLanguage('en');
-  }
-} catch (error) {
-  console.warn('Language preference unavailable.');
-}
+music.addEventListener('play', updateMusicBtn);
+music.addEventListener('pause', updateMusicBtn);
 
 /* =========================
    ENVELOPE OPENING
 ========================= */
-
-let envelopeOpened = false;
-
 function openEnvelope() {
   if (envelopeOpened) return;
-
   envelopeOpened = true;
 
-  const screen = document.getElementById('env-screen');
-  const video = document.getElementById('envVideo');
-  const music = document.getElementById('bgMusic');
-  const hero = document.getElementById('heroVideo');
+  const screen = $('env-screen');
+  const video = $('envVideo');
+  const hero = $('heroVideo');
+
+  screen.classList.add('tapped');
+  musicBtn.hidden = false;
+  startMusic(); // inside the tap = allowed by the browser
 
   function revealInvitation() {
     if (screen.classList.contains('hide')) return;
-
     screen.classList.add('hide');
-
-    document.getElementById('invitation').classList.add('show');
-
-    document.querySelectorAll('.hero .reveal').forEach(element => {
-      element.classList.add('visible');
-    });
-
-    if (hero) {
-      hero.play().catch(() => {});
-    }
-
-    if (music) {
-      music.volume = 0.55;
-      music.play().catch(() => {});
-    }
-
-    setTimeout(() => {
-      document.querySelectorAll('#invitation .reveal:not(.visible)')
-        .forEach(element => observer.observe(element));
-    }, 300);
+    $('invitation').classList.add('show');
+    if (hero) hero.play().catch(() => {});
   }
 
-  if (!video) {
-    revealInvitation();
-    return;
-  }
+  if (!video) return revealInvitation();
 
   video.addEventListener('ended', revealInvitation, { once: true });
-
   video.addEventListener('error', revealInvitation, { once: true });
-
-  const playPromise = video.play();
-
-  if (playPromise) {
-    playPromise.catch(() => {
-      revealInvitation();
-    });
-  }
-
-  // Fallback if the envelope video does not finish.
-  setTimeout(revealInvitation, 15000);
+  const p = video.play();
+  if (p && p.catch) p.catch(revealInvitation);
+  setTimeout(revealInvitation, 15000); // fallback
 }
 
 /* =========================
    SCROLL REVEAL
 ========================= */
-
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -112,72 +114,38 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.1
-});
-
-document.querySelectorAll('#invitation .reveal').forEach(element => {
-  observer.observe(element);
-});
+}, { threshold: 0.1 });
+document.querySelectorAll('#invitation .reveal').forEach(el => observer.observe(el));
 
 /* =========================
-   COUNTDOWN
+   COUNTDOWN (Egypt time, UTC+2 in January)
 ========================= */
-
-const weddingDate = new Date('2026-11-21T19:00:00+02:00');
+const weddingDate = new Date('2027-01-14T19:00:00+02:00');
 
 function updateCountdown() {
-    const weddingDate = new Date("2027-01-14T19:00:00");
-
-    const now = new Date();
-    const diff = weddingDate - now;
-
-    if (diff <= 0) {
-        document.getElementById("wlD").textContent = "0";
-        document.getElementById("wlH").textContent = "0";
-        document.getElementById("wlM").textContent = "0";
-        document.getElementById("wlS").textContent = "0";
-        return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    document.getElementById("wlD").textContent = days;
-    document.getElementById("wlH").textContent = hours;
-    document.getElementById("wlM").textContent = minutes;
-    document.getElementById("wlS").textContent = seconds;
+  const diff = Math.max(0, weddingDate - new Date());
+  $('wlD').textContent = Math.floor(diff / 86400000);
+  $('wlH').textContent = Math.floor(diff / 3600000) % 24;
+  $('wlM').textContent = Math.floor(diff / 60000) % 60;
+  $('wlS').textContent = Math.floor(diff / 1000) % 60;
 }
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* =========================
-   FALLING FLOWER PETALS
+   FALLING PETALS
 ========================= */
-
 (function createPetals() {
   const flowers = ['🌸', '🌷', '🌹'];
   const count = window.innerWidth < 768 ? 8 : 20;
-
   for (let i = 0; i < count; i++) {
     const petal = document.createElement('div');
-
     petal.className = 'petal';
     petal.textContent = flowers[i % flowers.length];
-
     petal.style.left = Math.random() * 100 + '%';
     petal.style.fontSize = (10 + Math.random() * 10) + 'px';
     petal.style.animationDuration = (10 + Math.random() * 12) + 's';
     petal.style.animationDelay = (Math.random() * 15) + 's';
-
     document.body.appendChild(petal);
   }
 })();
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    openEnvelope();
-  }, 500);
-});
