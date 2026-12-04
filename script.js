@@ -1,3 +1,30 @@
+const IS_WEB = /^https?:$/.test(location.protocol);
+const INVITE = {
+ invitationId: '883e949b-93af-4199-9545-da0e8a033e14',
+ shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moatazshabara.github.io/wedding2/',
+ weddingDate: '2027-01-14T19:00:00+02:00',
+ calStart: '20270114T170000Z',
+ calEnd: '20270114T200000Z',
+ locationUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('نادي القوات المسلحة رأس البر دمياط'),
+ year: 2027, month: 0, day: 14
+};
+const COPY = {
+ copied:'تم نسخ رابط الدعوة!',
+ shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، نادي القوات المسلحة، رأس البر. بحضوركم تتم فرحتنا ♥'
+};
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+let currentLang = 'ar';
+let heartInterval = null;
+let opened = false;
+let resumeTimer = null;
+let autoScrollFrame = null;
+let scrollPosition = 0;
+let scrollLastTime = null;
+let isTouching = false;
+let userPausedUntil = 0;
+const t = () => currentLang === 'en' ? ENGLISH_COPY : COPY;
+
 const $ = id => document.getElementById(id);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
