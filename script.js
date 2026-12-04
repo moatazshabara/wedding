@@ -1,7 +1,7 @@
 const IS_WEB = /^https?:$/.test(location.protocol);
 const INVITE = {
  invitationId: '883e949b-93af-4199-9545-da0e8a033e14',
- shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moatazshabara.github.io/wedding2/',
+ shareUrl: IS_WEB ? location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') : 'https://moatazesraa.runasp.net/',
  weddingDate: '2027-01-14T19:00:00+02:00',
  calStart: '20270114T170000Z',
  calEnd: '20270114T200000Z',
@@ -10,7 +10,7 @@ const INVITE = {
 };
 const COPY = {
  copied:'تم نسخ رابط الدعوة!',
- shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، نادي القوات المسلحة، رأس البر. بحضوركم تتم فرحتنا ♥'
+ shareText:'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، قاعة ماري مي نادي القوات المسلحة، رأس البر. بحضوركم تتم فرحتنا ♥'
 };
 const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
