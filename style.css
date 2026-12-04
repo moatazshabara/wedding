@@ -250,6 +250,29 @@ body.en .loc-subtitle { font-size: 1.15rem; font-style: italic }
 body.en .loc-address { font-size: .95rem; letter-spacing: 1.5px }
 body.en .btn-maps { font-size: .9rem; letter-spacing: 1px }
 body.en .env-hint { font-size: 1rem; letter-spacing: 2px }
+/* ===== Share card: warm bronze + gold ===== */
+.share-card{
+  --share-1:#7a5a3a;
+  --share-2:#5e4229;
+  --share-3:#46301f;
+  --share-gold:#f0d9a8;
+  background:linear-gradient(155deg,var(--share-1) 0%,var(--share-2) 58%,var(--share-3) 100%);
+  border:1px solid rgba(208,166,92,.5);
+  box-shadow:0 18px 36px rgba(60,40,20,.28), inset 0 0 0 1px rgba(255,240,205,.08);
+}
+.share-script{color:var(--share-gold)}
+.share-card h3{color:#fff8e8}
+.share-copy{color:#efe0c8}
+.share-btn{
+  color:#fff8e8;
+  background:rgba(255,246,228,.09);
+  border:1px solid rgba(240,217,168,.45);
+}
+.share-btn:hover{
+  background:rgba(240,217,168,.18);
+  border-color:var(--share-gold);
+}
+.share-status{color:var(--share-gold)}
 
 @media (max-width: 600px) {
   .lang-switch { right: 12px; gap: 6px }
