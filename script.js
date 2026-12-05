@@ -64,7 +64,7 @@ function buildShareLinks() {
   const url = INVITE.shareUrl;
   const msg = tx().shareText;
   const wa = $('whatsappShare'), fb = $('facebookShare'), tg = $('telegramShare');
-  if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg + '\n' + url);
+  if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(url + '\n\n' + msg);
   if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
   if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(msg);
 }
