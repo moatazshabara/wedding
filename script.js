@@ -5,13 +5,13 @@ const INVITE = {
   weddingDate: '2027-01-14T19:00:00+02:00',
   calStart: '20270114T170000Z',
   calEnd: '20270114T200000Z',
-  locationUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('نادي القوات المسلحة رأس البر دمياط'),
+  locationUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('القاعة الملكية رأس البر دمياط'),
   year: 2027, month: 0, day: 14
 };
 const COPY = {
   copied: 'تم نسخ رابط الدعوة!',
   failed: 'تعذّر النسخ، انسخ الرابط يدويًا',
-  shareText: 'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، قاعة ماري مي نادي القوات المسلحة، رأس البر. بحضوركم تتم فرحتنا ♥'
+  shareText: 'يسعدنا دعوتكم لحفل زفاف معتز وإسراء، الخميس ١٤ يناير ٢٠٢٧، الساعة ٧ مساءً، القاعة الملكية، رأس البر. بحضوركم تتم فرحتنا ♥'
 };
 const ENGLISH_COPY = {
   copied: 'Invitation link copied!',
